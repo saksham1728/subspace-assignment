@@ -48,21 +48,10 @@ const ChatView = React.memo(({ chat }) => {
           </p>
         </div>
         <div className="chat-messages">
-          <div style={{ 
-            display: 'flex', 
-            justifyContent: 'center', 
-            alignItems: 'center', 
-            height: '100%',
-            color: '#666',
-            textAlign: 'center',
-            flexDirection: 'column',
-            gap: '1rem',
-          }}>
-            <div style={{ fontSize: '3rem', opacity: 0.3 }}>💬</div>
-            <div>
-              <h3 style={{ margin: 0, marginBottom: '0.5rem' }}>Welcome to your AI Chatbot!</h3>
-              <p>Create a new chat or select an existing one to start a conversation.</p>
-            </div>
+          <div className="empty-state">
+            <div className="empty-state-icon">💬</div>
+            <h3>Welcome to your AI Chatbot!</h3>
+            <p>Create a new chat or select an existing one to start a conversation with your AI assistant.</p>
           </div>
         </div>
       </div>
@@ -103,21 +92,10 @@ const ChatView = React.memo(({ chat }) => {
             <div>Error loading messages: {error.message}</div>
           </div>
         ) : messages.length === 0 ? (
-          <div style={{ 
-            display: 'flex', 
-            justifyContent: 'center', 
-            alignItems: 'center', 
-            height: '100%',
-            color: '#666',
-            textAlign: 'center',
-            flexDirection: 'column',
-            gap: '1rem',
-          }}>
-            <div style={{ fontSize: '2rem', opacity: 0.3 }}>🤖</div>
-            <div>
-              <h4 style={{ margin: 0, marginBottom: '0.5rem' }}>Start a conversation!</h4>
-              <p>Send your first message to begin chatting with the AI assistant.</p>
-            </div>
+          <div className="empty-state">
+            <div className="empty-state-icon">🤖</div>
+            <h3>Start a conversation!</h3>
+            <p>Send your first message to begin chatting with the AI assistant.</p>
           </div>
         ) : (
           <>

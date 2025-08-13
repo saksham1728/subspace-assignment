@@ -13,45 +13,84 @@ const MessageBubble = React.memo(({ message }) => {
       style={{
         display: 'flex',
         justifyContent: isBot ? 'flex-start' : 'flex-end',
-        marginBottom: '1rem',
+        marginBottom: '1.5rem',
+        alignItems: 'flex-end',
+        gap: '0.5rem',
       }}
     >
+      {isBot && (
+        <div
+          style={{
+            width: '32px',
+            height: '32px',
+            borderRadius: '50%',
+            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: '1rem',
+            marginBottom: '0.25rem',
+            flexShrink: 0,
+          }}
+        >
+          🤖
+        </div>
+      )}
+      
       <div
+        className={`message ${isBot ? 'bot' : 'user'}`}
         style={{
-          maxWidth: '70%',
-          padding: '0.75rem 1rem',
-          borderRadius: '18px',
-          backgroundColor: isBot ? '#f1f3f4' : '#667eea',
-          color: isBot ? '#333' : 'white',
           wordWrap: 'break-word',
-          position: 'relative',
+          animation: 'messageSlideIn 0.3s ease-out',
         }}
       >
-        <div style={{ marginBottom: '0.25rem' }}>
+        <div style={{ marginBottom: '0.5rem', lineHeight: '1.5' }}>
           {message.content}
         </div>
         <div
           style={{
             fontSize: '0.75rem',
             opacity: 0.7,
-            textAlign: 'right',
+            textAlign: isBot ? 'left' : 'right',
+            display: 'flex',
+            justifyContent: isBot ? 'space-between' : 'flex-end',
+            alignItems: 'center',
+            gap: '0.5rem',
           }}
         >
-          {formatTime(message.created_at)}
+          {isBot && (
+            <span
+              style={{
+                fontSize: '0.7rem',
+                opacity: 0.8,
+                fontWeight: '500',
+              }}
+            >
+              AI Assistant
+            </span>
+          )}
+          <span>{formatTime(message.created_at)}</span>
         </div>
-        {isBot && (
-          <div
-            style={{
-              fontSize: '0.625rem',
-              opacity: 0.6,
-              marginTop: '0.25rem',
-              fontStyle: 'italic',
-            }}
-          >
-            AI Assistant
-          </div>
-        )}
       </div>
+      
+      {!isBot && (
+        <div
+          style={{
+            width: '32px',
+            height: '32px',
+            borderRadius: '50%',
+            background: 'linear-gradient(135deg, #48bb78 0%, #38a169 100%)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: '1rem',
+            marginBottom: '0.25rem',
+            flexShrink: 0,
+          }}
+        >
+          👤
+        </div>
+      )}
     </div>
   );
 });
